@@ -69,7 +69,7 @@ function buildPymodbusCommand(targets: LiveBridgeTarget[], plcHost: string, plcP
 // Response Parser
 // ============================================================================
 
-function parseJarvisResponse(stdout: string, targets: LiveBridgeTarget[]): Record<string, boolean | number> {
+function parseJarvisResponse(stdout: string): Record<string, boolean | number> {
   const results: Record<string, boolean | number> = {};
   try {
     const rows: Array<{ name: string; type: string; val: boolean | number }> = JSON.parse(stdout.trim());
@@ -123,7 +123,7 @@ export function startLiveBridge(
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const body = await res.json() as { stdout?: string; stderr?: string; exitCode?: number };
-      const values = parseJarvisResponse(body.stdout ?? '', targets);
+      const values = parseJarvisResponse(body.stdout ?? '');
 
       if (!firstSuccess) {
         firstSuccess = true;
